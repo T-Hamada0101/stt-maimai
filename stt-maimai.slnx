@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="installer/Launcher/Maimai.csproj" />
+  <Project Path="src/VoiceInputIme/Maimai.VoiceInputIme.Host/Maimai.VoiceInputIme.Host.csproj" />
+  <Project Path="tests/VoiceInputIme/Maimai.VoiceInputIme.Tests/Maimai.VoiceInputIme.Tests.csproj" />
+</Solution>

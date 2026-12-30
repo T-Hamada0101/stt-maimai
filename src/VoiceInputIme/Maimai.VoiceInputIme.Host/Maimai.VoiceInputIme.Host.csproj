@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>VoiceInputIME</AssemblyName>
+    <RootNamespace>Maimai.VoiceInputIme</RootNamespace>
+    <Version>0.3.6</Version>
+    <AudioSource>$(MSBuildThisFileDirectory)../../Desktop/Maimai.Desktop.VoiceInput</AudioSource>
+    <ApplicationIcon>$(AudioSource)/Assets/app.ico</ApplicationIcon>
+    <RuntimeFiles>$(MSBuildThisFileDirectory)../../../.local/tools/voice-input/0.18.1/runtime</RuntimeFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../LICENSE" LogicalName="Maimai.LICENSE" />
+    <Content Include="../../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+    <InternalsVisibleTo Include="Maimai.VoiceInputIme.Tests" />
+    <Compile Include="$(AudioSource)/Audio/*.cs" Link="Audio/%(Filename).cs" />
+    <Compile Include="$(AudioSource)/Recognition/**/*.cs" Exclude="$(AudioSource)/Recognition/VoiceSession.cs" Link="Recognition/%(RecursiveDir)%(Filename).cs" />
+    <Compile Include="$(AudioSource)/VoiceSettings.cs;$(AudioSource)/ReplacementDictionary.cs" Link="Recognition/%(Filename).cs" />
+    <EmbeddedResource Include="$(AudioSource)/speech.lock.json" LogicalName="speech.lock.json" />
+    <Content Include="$(RuntimeFiles)/*.dll" Exclude="$(RuntimeFiles)/ggml-vulkan.dll"
+        Link="speech/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(RuntimeFiles)/*.gguf;$(RuntimeFiles)/*LICENSE*" Link="speech/%(Filename)%(Extension)"
+        CopyToOutputDirectory="Never" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

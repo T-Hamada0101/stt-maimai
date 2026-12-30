@@ -1,0 +1,15 @@
+/.local/
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+*.user
+
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem
+*.pkg
+update-source.txt
